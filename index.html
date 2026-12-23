@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucro e Índice Combinado das Seguradoras</title>
+<style>:root{--bg:#f3f7f6;--panel:#fff;--panel-soft:#f6faf9;--panel-tint:#edf7f4;--line:#d7e7e4;--line-strong:#bddbd5;--text:#0b303b;--muted:#56717a;--muted-2:#789097;--teal:#008f7e;--teal-dark:#006b60;--mint:#53cdbb;--lime:#c8d400;--green:#80b918;--purple:#667bd8;--rose:#d85b73;--amber:#f0b840;--shadow:0 8px 24px rgba(11,48,59,.06);--r:13px;--ok:#008f7e;--mid:#e0a526;--bad:#d85b73}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:13px;color:var(--text);background:linear-gradient(180deg,#f9fbfb,#f1f6f5);font-variant-numeric:tabular-nums;min-height:100vh}
+.wrap{max-width:1560px;margin:0 auto;padding:14px 16px 10px}
+header.hd{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;padding:12px 20px;position:relative;overflow:hidden}
+header.hd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal-dark),var(--teal),var(--lime))}
+.badge{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:.5px;flex:none}
+.hd .tt{flex:1;min-width:0}
+.hd h1{margin:0;font-size:19px;font-weight:800;color:var(--teal-dark)}
+.hd .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.hd .sub b{color:var(--text)}
+.hd .ref{border-left:1px solid var(--line);padding-left:18px;text-align:right}
+.hd .ref small{display:block;font-size:10px;letter-spacing:.8px;color:var(--muted-2);font-weight:700}
+.hd .ref span{font-size:18px;font-weight:900;color:var(--teal-dark)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tabs a{font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;color:var(--muted);text-decoration:none}
+.tabs a[aria-current=page]{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+section[data-v]{display:none}section[data-v].on{display:block}
+.intro{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 14px;margin:12px 0;border-left:3px solid var(--lime)}
+.intro b{display:block;font-size:15px;font-weight:800;color:var(--teal-dark)}
+.intro p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0;background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 14px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
+.filters select,input[type=search]{font:inherit;font-size:13px;color:var(--text);padding:6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;min-width:170px}
+input[type=search]{min-width:240px}
+.banner{flex:1;min-width:220px;align-self:center;padding:7px 12px;border-radius:8px;background:var(--panel-soft);border:1px solid var(--line);color:var(--muted);font-size:12px}
+.banner.sel{background:#fbfde6;border-color:var(--lime);color:var(--text)}
+.btn{font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid var(--teal);background:#fff;color:var(--teal-dark);cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 12px 10px 14px;display:flex;gap:10px;align-items:center;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--teal))}
+.kpi .ic{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#e3f6f2,#c7ece5);display:grid;place-items:center;color:var(--teal-dark);flex:none}
+.kpi .ic svg{width:22px;height:22px}
+.kpi .lb{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.kpi .vl{font-size:24px;font-weight:900;color:var(--teal-dark);line-height:1.15;white-space:nowrap}
+.kpi .nt{font-size:11px;color:var(--muted-2);margin-top:1px}
+.grid{display:grid;gap:12px;align-items:start}
+.g2{grid-template-columns:1.25fr 1fr}.g2e{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+.mt{margin-top:12px}
+.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.card .ch{display:flex;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:8px;position:relative}
+.card .ch:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,var(--teal),rgba(0,143,126,0))}
+.card .ch .ci{width:30px;height:30px;border-radius:50%;background:var(--panel-tint);color:var(--teal-dark);display:grid;place-items:center;flex:none}
+.card .ch .ci svg{width:16px;height:16px}
+.card .ch h2{margin:0;font-size:13.5px;font-weight:800;flex:1}
+.card .ch .n{font-size:10px;font-weight:700;color:var(--muted-2);letter-spacing:.5px;text-transform:uppercase}
+.note{font-size:11px;color:var(--muted-2);margin-top:6px;line-height:1.45}
+.fig{position:relative}.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{font-size:10.5px;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 2px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#0b303b;color:#fff;font-size:12px;border-radius:8px;padding:7px 9px;box-shadow:0 8px 20px rgba(0,0,0,.2);display:none;max-width:300px;line-height:1.45}
+.tip b{display:block;margin-bottom:2px;color:var(--lime)}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 100px;gap:8px;align-items:center;padding:3px 0;font-size:12px}
+.row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t{height:10px;background:#eef4f2;border-radius:5px;overflow:hidden;position:relative}.row .t>div{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:0 4px 4px 0}
+.row .v{text-align:right;font-weight:700;white-space:nowrap}
+.row.click{cursor:pointer}.row.click:hover{background:var(--panel-tint);border-radius:6px}
+.stack{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin:6px 0}
+.stack div{height:100%}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mc{background:var(--panel-soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;position:relative;overflow:hidden}
+.mc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c,var(--teal));opacity:.7}
+.mc .l{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.mc .v{font-size:16px;font-weight:900;color:var(--teal-dark);margin-top:2px}
+.mc .s{font-size:10.5px;color:var(--muted-2)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{position:sticky;top:0;background:#fff;text-align:left;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;padding:5px 6px;border-bottom:1px solid var(--line-strong);cursor:pointer;white-space:nowrap;user-select:none}
+th.n,td.n{text-align:right}
+td{padding:4px 6px;border-bottom:1px solid #eef4f2;white-space:nowrap}
+tr:hover td{background:var(--panel-tint)}
+th[aria-sort]::after{content:" ▼";color:var(--teal)}th[aria-sort=ascending]::after{content:" ▲"}
+.tw{max-height:620px;overflow:auto}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;font-weight:800;color:#fff;min-width:58px;text-align:center}
+.tag.ok{background:var(--ok)}.tag.mid{background:var(--mid)}.tag.bad{background:var(--bad)}.tag.na{background:#c9d5d3;color:var(--text)}
+.vt{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:9px;background:var(--panel-tint);color:var(--teal-dark);font-weight:700}
+.neg{color:#c2334f;font-weight:700}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ins .card h3{margin:0 0 4px;font-size:15px;color:var(--teal-dark)}
+.ins .card .num{font-size:30px;font-weight:900;color:var(--teal-dark);line-height:1}
+.ins .card p{margin:6px 0;font-size:12.5px;line-height:1.55;color:var(--text)}
+.ins .card .k{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal-dark);color:#fff;font-weight:900;font-size:13px;margin-right:8px;vertical-align:middle}
+.quote{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 18px;margin-top:12px;border-left:3px solid var(--teal);font-size:14px;font-weight:700;color:var(--teal-dark)}
+.prose{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 18px;margin-top:12px;font-size:12.5px;line-height:1.6}
+.prose h2{font-size:15px;color:var(--teal-dark);margin:4px 0 8px}.prose h3{font-size:13.5px;margin:12px 0 4px}.prose li{margin-bottom:4px}
+footer{margin-top:12px;color:var(--muted-2);font-size:11px;line-height:1.5;background:var(--panel);border-radius:var(--r);padding:10px 14px}
+footer b{color:var(--muted)}
+@media (max-width:1300px){.g2,.g3{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.g2,.g2e,.g3,.ins{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.hd .ref{display:none}.mini{grid-template-columns:1fr 1fr}.row{grid-template-columns:110px minmax(0,1fr) 90px}}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><div class="badge">SEG</div><div class="tt"><h1>Lucro e Índice Combinado das Seguradoras</h1><div class="sub">Fonte: <b>SISCORP / Susep</b> · 50 maiores grupos seguradores · acumulado de janeiro a setembro de 2026</div></div>
+<div class="ref"><small>DATA-BASE</small><span>set/2026</span></div></header>
+<nav class="tabs" aria-label="Abas do painel">
+<a href="#visao" data-t="visao">Visão geral</a>
+<a href="#ranking" data-t="ranking">Ranking</a>
+<a href="#dispersao" data-t="dispersao">Combinado × Lucro</a>
+<a href="#leituras" data-t="leituras">De onde vem o lucro</a>
+<a href="#metodologia" data-t="metodologia">Metodologia</a>
+</nav>
+
+<!-- VISÃO GERAL -->
+<section data-v="visao">
+<div class="intro"><b>R$ 27,5 bilhões de lucro em nove meses</b><p>Lucro líquido e índice combinado dos 50 maiores grupos seguradores. O combinado mede quanto do prêmio ganho vai para sinistros e despesas: abaixo de 100% a operação de seguro dá lucro por si só.</p></div>
+<div class="kpis" id="vKpis"></div>
+<div class="grid g2">
+<div class="card"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div><h2>Lucro líquido: 20 maiores</h2><span class="n">R$ MILHÕES</span></div>
+<div class="rows" id="vTop"></div><p class="note">Cor da barra = faixa do índice combinado. Clique para ver a seguradora no gráfico Combinado × Lucro.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 21h20M12 3l9 5H3z"/></svg></div><h2>Lucro por vínculo do grupo</h2><span class="n">CLIQUE PARA FILTRAR O RANKING</span></div>
+<div class="rows" id="vVin"></div><p class="note">Vínculo é uma classificação deste painel (ver Metodologia), não da Susep.</p></div>
+<div class="card"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h2>Faixas do índice combinado</h2><span class="n">49 GRUPOS COM ÍNDICE</span></div>
+<div class="stack" id="vStack"></div><div class="mini" id="vFx"></div></div>
+</div>
+</div>
+<div class="card mt"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h2>Curva de concentração do lucro</h2><span class="n">% ACUMULADO DO LUCRO TOTAL</span></div>
+<div class="fig" id="vPareto"></div><p class="note">Ordenado do maior para o menor lucro. Base: total publicado de R$ 27,5 bi. A curva recua no fim porque os últimos cinco grupos tiveram prejuízo.</p></div>
+</section>
+
+<!-- RANKING -->
+<section data-v="ranking">
+<div class="intro"><b>Ranking dos 50 maiores grupos</b><p>Ordene clicando no cabeçalho. Os filtros valem para esta aba e para o gráfico Combinado × Lucro.</p></div>
+<div class="filters">
+<label>Vínculo<select id="fV"></select></label>
+<label>Faixa do combinado<select id="fF"></select></label>
+<label>Resultado<select id="fR"><option value="">Todos</option><option value="lucro">Com lucro</option><option value="prej">Com prejuízo</option></select></label>
+<label>Buscar<input type="search" id="fQ" placeholder="Nome da seguradora"></label>
+<button class="btn" id="fClr" type="button">Limpar filtros</button>
+<div class="banner" id="fBan"></div>
+</div>
+<div class="kpis" id="rKpis"></div>
+<div class="card"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div><h2>Seguradoras do recorte</h2><span class="n" id="rN"></span></div>
+<div class="tw"><table id="rTable"></table></div>
+<p class="note">% do total sobre o lucro total publicado (R$ 27,5 bi). * XP Vida e Previdência aparece sem índice combinado no ranking original.</p></div>
+</section>
+
+<!-- DISPERSÃO -->
+<section data-v="dispersao">
+<div class="intro"><b>Combinado acima de 100% não é sinônimo de prejuízo</b><p>Cada ponto é um grupo. À direita da linha de 100% a operação de seguro custou mais do que o prêmio ganho; acima do zero o grupo lucrou mesmo assim: o resultado financeiro das reservas (o float) e outras receitas cobriram a diferença.</p></div>
+<div class="filters">
+<label>Vínculo<select id="dV"></select></label>
+<label>Faixa do combinado<select id="dF"></select></label>
+<div class="banner" id="dBan"></div>
+</div>
+<div class="grid g2">
+<div class="card"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="16" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="17" cy="13" r="2"/><path d="M3 3v18h18"/></svg></div><h2>Índice combinado × lucro líquido</h2><span class="n">ESCALA RAIZ NO EIXO DO LUCRO</span></div>
+<div class="fig" id="dChart"></div>
+<div class="legend"><span><i style="background:var(--ok)"></i>abaixo de 95%</span><span><i style="background:var(--mid)"></i>95% a 99,9%</span><span><i style="background:var(--bad)"></i>100% ou mais</span></div>
+<p class="note">O eixo do lucro usa raiz quadrada (com sinal) para que os grupos menores não fiquem espremidos perto do zero. Passe o mouse sobre os pontos.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div><h2>Quadrantes</h2><span class="n">GRUPOS DO RECORTE</span></div>
+<div class="mini" id="dQ" style="grid-template-columns:1fr 1fr"></div></div>
+<div class="card"><div class="ch"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h2>Combinado ≥ 100% e lucro positivo</h2><span class="n">R$ MILHÕES</span></div>
+<div class="rows" id="dList"></div></div>
+</div>
+</div>
+</section>
+
+<!-- LEITURAS -->
+<section data-v="leituras">
+<div class="intro"><b>De onde vem o lucro da seguradora?</b><p>Quatro leituras a partir do lucro líquido e do índice combinado dos 50 maiores grupos, de janeiro a setembro de 2026.</p></div>
+<div class="ins">
+<div class="card"><h3><span class="k">1</span>Concentração</h3>
+<div class="num" id="i1n"></div>
+<p>do lucro ficou com os grupos ligados a <b>Banco do Brasil, Bradesco, Caixa e Itaú</b>. Quem já tem o relacionamento com o cliente (conta, crédito, investimento) chega ao seguro com um custo de distribuição muito menor.</p>
+<div class="stack" id="i1s"></div><div class="legend" id="i1l"></div>
+<div class="mini mt" id="i1m"></div></div>
+
+<div class="card"><h3><span class="k">2</span>O combinado precisa ser lido por ramo</h3>
+<p>Um combinado de 92% pode ser ótimo no seguro auto e fraco no prestamista, que costuma trabalhar com margens bem maiores. O ranking mistura carteiras muito diferentes: seguradoras de banco, concentradas em vida, prestamista e residencial, convivem com grupos focados em auto, grandes riscos ou resseguro.</p>
+<div class="rows" id="i2r"></div>
+<p class="note">Mediana do índice combinado por vínculo do grupo, sem ponderar por prêmio. A diferença entre grupos reflete em boa parte o mix de ramos; a base não traz a abertura por ramo.</p></div>
+
+<div class="card"><h3><span class="k">3</span>Combinado acima de 100% não é prejuízo</h3>
+<div class="num" id="i3n"></div>
+<p>com combinado de 100% ou mais fecharam no lucro. <b>Mapfre</b> (100,0%), <b>Allianz</b> (103,2%) e <b>MetLife</b> (104,8%) lucraram R$ 274 mi, R$ 144 mi e R$ 143 mi. A explicação mais provável é o <b>float</b>: a seguradora recebe hoje, paga amanhã e aplica as reservas nesse intervalo. Com juros altos, esse motor ganha força.</p>
+<div class="mini" id="i3m"></div></div>
+
+<div class="card"><h3><span class="k">4</span>Nem todo lucro vem do seguro</h3>
+<div class="num">R$ 1,7 bi</div>
+<p>foi o lucro da <b>SulAmérica</b>, com combinado de 98,2% e margem apertada na operação. Hoje ela se define como empresa de saúde, e o resultado de outras empresas do grupo pode entrar no lucro pela participação societária.</p>
+<div class="rows" id="i4r"></div>
+<p class="note">Grupos na faixa de 95% a 99,9% de combinado, por lucro.</p></div>
+</div>
+<div class="quote">Nenhum indicador funciona sozinho. Combinado, ramo, volume e outras linhas de negócio contam a história juntos.</div>
+</section>
+
+<!-- METODOLOGIA -->
+<section data-v="metodologia">
+<div class="prose">
+<h2>Fontes, conceitos e cuidados de leitura</h2>
+<h3>Fonte</h3>
+<ul>
+<li><b>SISCORP / Susep</b> (Superintendência de Seguros Privados): lucro líquido e índice combinado acumulados de janeiro a setembro de 2026 dos 50 maiores grupos seguradores, conforme ranking compilado por Fernando Mantellatto.</li>
+<li>Lucro em R$ milhões. O total publicado dos 50 grupos é de R$ 27,5 bilhões, base de todas as participações (%) do painel. A soma das 50 linhas do ranking dá R$ 27,3 bilhões; a diferença vem de arredondamentos e ajustes do ranking original.</li>
+</ul>
+<h3>Conceitos</h3>
+<ul>
+<li><b>Índice combinado</b>: (sinistros retidos + custo de aquisição + despesas administrativas + tributos e outras despesas operacionais) ÷ prêmio ganho, líquido de resseguro. Abaixo de 100%, a operação de seguro gera lucro antes do resultado financeiro.</li>
+<li><b>Lucro líquido</b>: inclui o resultado financeiro das aplicações das reservas técnicas (float), o resultado patrimonial e a equivalência de participações em outras empresas do grupo.</li>
+<li><b>Faixas do combinado</b>: abaixo de 95%, de 95% a 99,9% e 100% ou mais. São faixas de referência do autor do ranking; o combinado "bom" varia muito conforme o ramo.</li>
+<li><b>Vínculo do grupo</b>: classificação deste painel, por controle acionário conhecido. <i>Grandes bancos</i>: BB, Bradesco, Caixa e Itaú Unibanco. <i>Outros bancos e plataformas</i>: Santander, Safra, BTG Pactual, Cardif (BNP Paribas), XP, Banestes e Daycoval. <i>Multinacionais</i>: grupos de controle estrangeiro sem vínculo bancário no país. <i>Nacionais independentes</i>: os demais.</li>
+</ul>
+<h3>Cuidados</h3>
+<ul>
+<li>O combinado não é comparável entre grupos com carteiras diferentes: auto, vida, prestamista, saúde, grandes riscos e resseguro têm patamares próprios.</li>
+<li>XP Vida e Previdência aparece sem índice combinado no ranking original e fica fora das contagens por faixa.</li>
+<li>Explicações para o lucro com combinado acima de 100% (float, participações) são leituras prováveis, não decomposições do resultado.</li>
+<li>Agrupamentos por grupo econômico seguem o ranking original; uma mesma marca pode reunir várias seguradoras.</li>
+</ul>
+</div>
+</section>
+
+<footer><b>Fonte:</b> SISCORP/Susep, acumulado até set/2026, 50 maiores grupos. Combinado sobre prêmio ganho, líquido de resseguro. Faixas de referência e ranking original: Fernando Mantellatto. Classificação por vínculo e leituras: elaboração própria.</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+/*__DADOS_INICIO__*/
+const D=[
+["Banco do Brasil",5057.5,49.0,"G"],["Bradesco",3837.1,79.2,"G"],["Caixa",3557.1,49.0,"G"],["Itaú Unibanco",2426.6,54.5,"G"],
+["SulAmérica",1738.6,98.2,"N"],["Porto Seguro",1690.4,89.8,"N"],["Prudential",1614.1,87.9,"M"],["Tokio Marine",1047.0,92.1,"M"],
+["Zurich",802.5,90.9,"M"],["HDI",764.5,97.7,"M"],["Seguros Unimed",644.3,88.7,"N"],["Santander",627.6,75.3,"B"],
+["Icatu",534.1,95.0,"N"],["Mongeral Aegon",455.1,84.2,"N"],["Safra",277.4,46.1,"B"],["Mapfre",273.7,100.0,"M"],
+["BTG Pactual",264.0,59.4,"B"],["Cardif",216.7,97.0,"B"],["Pottencial",164.4,79.0,"N"],["XP Vida e Prev.",149.8,null,"B"],
+["Allianz",144.0,103.2,"M"],["MetLife",142.6,104.8,"M"],["AIG",109.5,100.8,"M"],["Suhai",99.1,108.3,"N"],
+["Chubb",89.9,102.6,"M"],["Sompo",77.7,103.0,"M"],["Assurant",63.0,99.4,"M"],["Generali",57.9,101.2,"M"],
+["Junto Seguros",56.1,80.4,"N"],["Fairfax",45.2,96.0,"M"],["Berkley",37.4,90.1,"M"],["Banestes",32.6,90.1,"B"],
+["Sancor",31.4,99.5,"M"],["Previdência do Sul",30.2,94.0,"N"],["Akad Seguros",28.7,102.9,"N"],["Austral",28.0,45.5,"N"],
+["Ezze Seguros",26.8,101.0,"N"],["Gente",25.7,92.7,"N"],["KOVR",24.2,100.6,"N"],["Daycoval Seguros",23.4,117.2,"B"],
+["Essor",23.2,103.6,"N"],["Allseg",15.4,103.7,"N"],["Excelsior",12.3,100.6,"N"],["Swiss Re",6.6,156.2,"M"],
+["Avla Seguros",5.2,111.7,"M"],["Starr Seguros",-1.3,120.8,"M"],["Mitsui Sumitomo",-10.4,128.3,"M"],["Facta Microsseguros",-25.7,109.2,"N"],
+["AXA",-29.4,116.2,"M"],["Sura",-40.4,119.1,"M"]];
+const TOTAL_PUB=27.5e3;
+/*__DADOS_FIM__*/
+const VIN={G:"Grandes bancos",B:"Outros bancos e plataformas",M:"Multinacionais",N:"Nacionais independentes"};
+const VC={G:"#006b60",B:"#53cdbb",M:"#667bd8",N:"#c8d400"};
+const FX={ok:"Abaixo de 95%",mid:"95% a 99,9%",bad:"100% ou mais"};
+const FC={ok:"var(--ok)",mid:"var(--mid)",bad:"var(--bad)",na:"#c9d5d3"};
+const R=D.map((d,i)=>({rk:i+1,n:d[0],l:d[1],c:d[2],v:d[3],f:d[2]==null?"na":d[2]<95?"ok":d[2]<100?"mid":"bad"}));
+const SUM50=R.reduce((a,r)=>a+r.l,0);const SUM=TOTAL_PUB; /* participações sobre o total publicado (R$ 27,5 bi) */
+const $=s=>document.querySelector(s);
+const nf=(v,d=1)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const mi=v=>"R$ "+nf(v)+" mi";
+const bi=v=>"R$ "+nf(v/1000)+" bi";
+const pc=(v,d=1)=>nf(v,d)+"%";
+const med=a=>{a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const IC={
+coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>',
+bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 21h20M12 3l9 5H3z"/></svg>',
+pie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>',
+gauge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg>',
+list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>'};
+const kpi=(lb,vl,nt,ic,c)=>`<div class="kpi" style="--c:${c||"var(--teal)"}"><div class="ic">${IC[ic]}</div><div><div class="lb">${lb}</div><div class="vl">${vl}</div><div class="nt">${nt}</div></div></div>`;
+const row=(lab,val,max,txt,col,cls,data)=>`<div class="row ${cls||""}" ${data||""}><span title="${lab}">${lab}</span><div class="t"><div style="width:${Math.max(0,val)/max*100}%;background:${col||"var(--teal)"}"></div></div><span class="v">${txt}</span></div>`;
+const tip=$("#tip");
+function showTip(e,h){tip.innerHTML=h;tip.style.display="block";const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.style.display="none"}
+const tipR=r=>`<b>${r.rk}º ${r.n}</b>Lucro: ${mi(r.l)}<br>Combinado: ${r.c==null?"sem índice":pc(r.c)}<br>${VIN[r.v]}<br>${pc(r.l/SUM*100)} do lucro dos 50`;
+
+/* ---------- VISÃO GERAL ---------- */
+function visao(){
+ const big=R.filter(r=>r.v=="G").reduce((a,r)=>a+r.l,0);
+ const t10=R.slice(0,10).reduce((a,r)=>a+r.l,0);
+ const wc=R.filter(r=>r.c!=null);
+ const lossy=R.filter(r=>r.l<0);
+ const flt=wc.filter(r=>r.c>=100&&r.l>0);
+ $("#vKpis").innerHTML=
+  kpi("Lucro total",bi(TOTAL_PUB),"50 maiores grupos, jan–set/26","coin")+
+  kpi("4 grandes bancos",pc(big/SUM*100,0),bi(big)+" · BB, Bradesco, Caixa, Itaú","bank","#006b60")+
+  kpi("Top 10",pc(t10/SUM*100,0),"do lucro dos 50 grupos","pie","#53cdbb")+
+  kpi("Combinado mediano",pc(med(wc.map(r=>r.c))),"49 grupos com índice","gauge","#667bd8")+
+  kpi("Lucro com combinado ≥ 100%",flt.length,"grupos · "+mi(flt.reduce((a,r)=>a+r.l,0)),"shield","var(--bad)")+
+  kpi("Com prejuízo",lossy.length,"grupos · "+mi(lossy.reduce((a,r)=>a+r.l,0)).replace("R$ -","−R$ "),"down","var(--rose)");
+ const top=R.slice(0,20),mx=top[0].l;
+ $("#vTop").innerHTML=top.map(r=>row(r.rk+"º "+r.n,r.l,mx,nf(r.l),FC[r.f],"click",`data-n="${r.n}"`)).join("");
+ $("#vTop").querySelectorAll(".row").forEach(el=>{const r=R.find(x=>x.n==el.dataset.n);el.onmousemove=e=>showTip(e,tipR(r));el.onmouseleave=hideTip;el.onclick=()=>{hl=r.n;location.hash="dispersao"}});
+ const byV=Object.keys(VIN).map(k=>({k,l:R.filter(r=>r.v==k).reduce((a,r)=>a+r.l,0),n:R.filter(r=>r.v==k).length}));
+ const mv=Math.max(...byV.map(x=>x.l));
+ $("#vVin").innerHTML=byV.map(x=>row(VIN[x.k]+" ("+x.n+")",x.l,mv,bi(x.l)+" · "+pc(x.l/SUM*100,0),VC[x.k],"click",`data-k="${x.k}"`)).join("");
+ $("#vVin").querySelectorAll(".row").forEach(el=>el.onclick=()=>{$("#fV").value=el.dataset.k;location.hash="ranking";rank()});
+ const fx=["ok","mid","bad"].map(k=>{const a=wc.filter(r=>r.f==k);return{k,n:a.length,l:a.reduce((s,r)=>s+r.l,0)}});
+ $("#vStack").innerHTML=fx.map(x=>`<div style="flex:${x.n};background:${FC[x.k]}" title="${FX[x.k]}: ${x.n}"></div>`).join("");
+ $("#vFx").innerHTML=fx.map(x=>`<div class="mc" style="--c:${FC[x.k]}"><div class="l">${FX[x.k]}</div><div class="v">${x.n} grupos</div><div class="s">${bi(x.l)} de lucro · ${pc(x.l/SUM*100,0)}</div></div>`).join("");
+ pareto();
+}
+function pareto(){
+ const W=1000,H=260,m={l:44,r:16,t:14,b:30};
+ let acc=0;const pts=R.map(r=>{acc+=r.l;return acc/SUM*100});
+ const x=i=>m.l+i*(W-m.l-m.r)/(R.length-1),y=v=>m.t+(H-m.t-m.b)*(1-v/110);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de concentração do lucro">`;
+ [0,25,50,75,100].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e8f0ee"/><text class="ax" x="${m.l-6}" y="${y(v)+3}" text-anchor="end">${v}%</text>`);
+ [1,4,10,20,30,40,50].forEach(i=>s+=`<text class="ax" x="${x(i-1)}" y="${H-10}" text-anchor="middle">${i}º</text>`);
+ s+=`<path d="M${x(0)},${y(0)} `+pts.map((v,i)=>`L${x(i)},${y(v)}`).join(" ")+` L${x(R.length-1)},${y(0)}Z" fill="rgba(0,143,126,.08)"/>`;
+ s+=`<path d="`+pts.map((v,i)=>(i?"L":"M")+x(i)+","+y(v)).join(" ")+`" fill="none" stroke="var(--teal)" stroke-width="2.5"/>`;
+ [3,9].forEach(i=>s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(pts[i])}" y2="${y(0)}" stroke="var(--teal-dark)" stroke-dasharray="3 3"/><circle cx="${x(i)}" cy="${y(pts[i])}" r="4.5" fill="var(--teal-dark)"/><text x="${x(i)+8}" y="${y(pts[i])+16}" font-size="12" font-weight="800" fill="var(--teal-dark)">${i+1} grupos: ${pc(pts[i],0)}</text>`);
+ R.forEach((r,i)=>s+=`<circle class="pp" data-i="${i}" cx="${x(i)}" cy="${y(pts[i])}" r="7" fill="transparent"/>`);
+ s+="</svg>";$("#vPareto").innerHTML=s;
+ $("#vPareto").querySelectorAll(".pp").forEach(c=>{const i=+c.dataset.i;c.onmousemove=e=>showTip(e,`<b>Até o ${i+1}º (${R[i].n})</b>${pc(pts[i])} do lucro total`);c.onmouseleave=hideTip});
+}
+
+/* ---------- RANKING ---------- */
+let sortK="rk",sortA=true;
+function fill(sel){sel.innerHTML=`<option value="">Todos</option>`+Object.entries(VIN).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}
+function fillF(sel){sel.innerHTML=`<option value="">Todas</option>`+Object.entries(FX).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")+`<option value="na">Sem índice</option>`}
+function filt(v,f,res,q){return R.filter(r=>(!v||r.v==v)&&(!f||r.f==f)&&(!res||(res=="lucro"?r.l>0:r.l<0))&&(!q||r.n.toLowerCase().includes(q)))}
+function rank(){
+ const v=$("#fV").value,f=$("#fF").value,res=$("#fR").value,q=$("#fQ").value.trim().toLowerCase();
+ const a=filt(v,f,res,q);
+ const on=v||f||res||q;
+ $("#fBan").className="banner"+(on?" sel":"");
+ $("#fBan").textContent=on?`Recorte: ${a.length} de 50 grupos · ${[v&&VIN[v],f&&(FX[f]||"Sem índice"),res&&(res=="lucro"?"com lucro":"com prejuízo"),q&&('"'+q+'"')].filter(Boolean).join(" · ")}`:"Sem filtros: os 50 maiores grupos.";
+ const L=a.reduce((s,r)=>s+r.l,0),wc=a.filter(r=>r.c!=null);
+ $("#rKpis").innerHTML=kpi("Grupos",a.length,"no recorte","list")+kpi("Lucro do recorte",bi(L),pc(L/SUM*100)+" do total publicado","coin")+
+  kpi("Combinado mediano",wc.length?pc(med(wc.map(r=>r.c))):"–",wc.length+" com índice","gauge","#667bd8")+
+  kpi("Abaixo de 95%",a.filter(r=>r.f=="ok").length,"grupos","shield","var(--ok)")+
+  kpi("95% a 99,9%",a.filter(r=>r.f=="mid").length,"grupos","shield","var(--mid)")+
+  kpi("100% ou mais",a.filter(r=>r.f=="bad").length,"grupos · "+a.filter(r=>r.f=="bad"&&r.l>0).length+" com lucro","shield","var(--bad)");
+ let acc=0;const cum={};R.forEach(r=>{acc+=r.l;cum[r.n]=acc/SUM*100});
+ const s=a.slice().sort((x,y)=>{let p=x[sortK],q2=y[sortK];if(p==null)p=-1e9;if(q2==null)q2=-1e9;const c=typeof p=="string"?p.localeCompare(q2):p-q2;return sortA?c:-c});
+ const cols=[["rk","#","n"],["n","Seguradora",""],["v","Vínculo",""],["l","Lucro (R$ mi)","n"],["p","% do total","n"],["a","% acumulado","n"],["c","Combinado","n"]];
+ $("#rN").textContent=a.length+" GRUPOS";
+ $("#rTable").innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c[2]}" data-k="${c[0]}" ${sortK==c[0]?`aria-sort="${sortA?"ascending":"descending"}"`:""}>${c[1]}</th>`).join("")}</tr></thead><tbody>`+
+  s.map(r=>`<tr><td class="n">${r.rk}º</td><td><b>${r.n}</b></td><td><span class="vt">${VIN[r.v]}</span></td><td class="n ${r.l<0?"neg":""}"><b>${nf(r.l)}</b></td><td class="n">${pc(r.l/SUM*100)}</td><td class="n">${pc(cum[r.n])}</td><td class="n"><span class="tag ${r.f}">${r.c==null?"*":pc(r.c)}</span></td></tr>`).join("")+
+  `</tbody><tfoot><tr><td></td><td><b>Total do recorte</b></td><td></td><td class="n"><b>${nf(L)}</b></td><td class="n"><b>${pc(L/SUM*100)}</b></td><td></td><td></td></tr></tfoot>`;
+ $("#rTable").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k=="p"||k=="a"){sortK="l"}else{sortA=sortK==k?!sortA:(k=="n"||k=="v"||k=="rk");sortK=k}rank()});
+}
+
+/* ---------- DISPERSÃO ---------- */
+let hl=null;
+const sq=v=>Math.sign(v)*Math.sqrt(Math.abs(v));
+function disp(){
+ const v=$("#dV").value,f=$("#dF").value;
+ const a=filt(v,f,"","").filter(r=>r.c!=null);
+ $("#dBan").className="banner"+(v||f?" sel":"");
+ $("#dBan").textContent=(v||f?`Recorte: ${a.length} grupos · ${[v&&VIN[v],f&&FX[f]].filter(Boolean).join(" · ")}`:"49 grupos com índice combinado (XP fica de fora).")+(hl?` · Destaque: ${hl}`:"");
+ const W=760,H=520,m={l:54,r:20,t:16,b:40};
+ const x0=40,x1=160,ymax=sq(5200),ymin=sq(-60);
+ const X=c=>m.l+(c-x0)/(x1-x0)*(W-m.l-m.r),Y=l=>m.t+(1-(sq(l)-ymin)/(ymax-ymin))*(H-m.t-m.b);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dispersão entre índice combinado e lucro">`;
+ s+=`<rect x="${X(100)}" y="${m.t}" width="${X(x1)-X(100)}" height="${Y(0)-m.t}" fill="rgba(216,91,115,.06)"/>`;
+ [-50,0,50,250,500,1000,2000,3000,5000].forEach(t=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t==0?"#9fb6b2":"#e8f0ee"}"/><text class="ax" x="${m.l-6}" y="${Y(t)+3}" text-anchor="end">${t.toLocaleString("pt-BR")}</text>`);
+ [40,60,80,100,120,140,160].forEach(t=>s+=`<text class="ax" x="${X(t)}" y="${H-m.b+16}" text-anchor="middle">${t}%</text>`);
+ s+=`<line x1="${X(100)}" x2="${X(100)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ s+=`<text x="${X(100)+6}" y="${m.t+12}" font-size="11.5" font-weight="800" fill="var(--bad)">100%: lucro sem vir da operação de seguro</text>`;
+ s+=`<text class="ax" x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">Índice combinado</text><text class="ax" transform="translate(12 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">Lucro líquido (R$ mi)</text>`;
+ const lab=new Set(["Banco do Brasil","Bradesco","Caixa","Itaú Unibanco","SulAmérica","Mapfre","Allianz","MetLife","Swiss Re","Sura","AXA","Safra","Austral","Daycoval Seguros"]);
+ const OFF={"Allianz":[-2,-10,"end"],"MetLife":[10,16,"start"],"SulAmérica":[0,-8,"start"],"Sura":[0,14,"start"],"AXA":[0,-6,"end"]};
+ a.forEach(r=>{const on=hl==r.n;const rr=Math.max(4,Math.min(13,3+Math.sqrt(Math.abs(r.l))/7));
+  s+=`<circle class="pt" data-n="${r.n}" cx="${X(r.c)}" cy="${Y(r.l)}" r="${rr}" fill="${FC[r.f]}" fill-opacity="${on?1:.75}" stroke="${on?"#0b303b":"#fff"}" stroke-width="${on?2.5:1}"/>`;
+  if(lab.has(r.n)||on){const o=OFF[r.n];const left=o?o[2]=="end":(r.c>140||r.n=="Caixa");const dx=o?o[0]:0,dy=o?o[1]:(r.n=="Caixa"?12:r.n=="Banco do Brasil"?-6:4);s+=`<text x="${X(r.c)+dx+(left?-rr-4:rr+4)}" y="${Y(r.l)+dy}" font-size="11" font-weight="${on?900:700}" fill="var(--text)" text-anchor="${left?"end":"start"}">${r.n}</text>`}});
+ s+="</svg>";$("#dChart").innerHTML=s;
+ $("#dChart").querySelectorAll(".pt").forEach(c=>{const r=R.find(x=>x.n==c.dataset.n);c.onmousemove=e=>showTip(e,tipR(r));c.onmouseleave=hideTip;c.onclick=()=>{hl=hl==r.n?null:r.n;disp()}});
+ const q=[["Combinado < 100% e lucro",a.filter(r=>r.c<100&&r.l>0),"var(--ok)"],["Combinado ≥ 100% e lucro",a.filter(r=>r.c>=100&&r.l>0),"var(--mid)"],["Combinado < 100% e prejuízo",a.filter(r=>r.c<100&&r.l<=0),"var(--muted-2)"],["Combinado ≥ 100% e prejuízo",a.filter(r=>r.c>=100&&r.l<=0),"var(--bad)"]];
+ $("#dQ").innerHTML=q.map(([l,g,c])=>`<div class="mc" style="--c:${c}"><div class="l">${l}</div><div class="v">${g.length} grupos</div><div class="s">${mi(g.reduce((s,r)=>s+r.l,0))}</div></div>`).join("");
+ const fl=a.filter(r=>r.c>=100&&r.l>0),mx=Math.max(1,...fl.map(r=>r.l));
+ $("#dList").innerHTML=fl.length?fl.map(r=>row(`${r.n} · ${pc(r.c)}`,r.l,mx,nf(r.l),"var(--bad)")).join(""):`<p class="note">Nenhum grupo no recorte.</p>`;
+}
+
+/* ---------- LEITURAS ---------- */
+function leituras(){
+ const big=R.filter(r=>r.v=="G"),bl=big.reduce((a,r)=>a+r.l,0);
+ $("#i1n").textContent=pc(bl/SUM*100,0);
+ const parts=big.map(r=>({n:r.n,l:r.l,c:["#006b60","#008f7e","#53cdbb","#9fded3"][big.indexOf(r)]})).concat([{n:"Outros 46 grupos",l:SUM-bl,c:"#dfe9e7"}]);
+ $("#i1s").innerHTML=parts.map(p=>`<div style="flex:${p.l};background:${p.c}" title="${p.n}: ${mi(p.l)}"></div>`).join("");
+ $("#i1l").innerHTML=parts.map(p=>`<span><i style="background:${p.c}"></i>${p.n} ${pc(p.l/SUM*100,0)}</span>`).join("");
+ const wcB=big.map(r=>r.c),others=R.filter(r=>r.v!="G"&&r.c!=null).map(r=>r.c);
+ $("#i1m").innerHTML=`<div class="mc"><div class="l">Lucro dos 4</div><div class="v">${bi(bl)}</div><div class="s">de ${bi(SUM)}</div></div><div class="mc"><div class="l">Combinado mediano dos 4</div><div class="v">${pc(med(wcB))}</div><div class="s">entre 49% e 79%</div></div><div class="mc" style="--c:var(--muted-2)"><div class="l">Mediano dos demais</div><div class="v">${pc(med(others))}</div><div class="s">45 grupos com índice</div></div>`;
+ const mv=Object.keys(VIN).map(k=>{const a=R.filter(r=>r.v==k&&r.c!=null).map(r=>r.c);return{k,m:med(a),n:a.length}});
+ $("#i2r").innerHTML=mv.map(x=>row(VIN[x.k],x.m,130,pc(x.m)+" · "+x.n,VC[x.k])).join("");
+ const fl=R.filter(r=>r.c!=null&&r.c>=100&&r.l>0);
+ $("#i3n").textContent=fl.length+" grupos";
+ $("#i3m").innerHTML=["Mapfre","Allianz","MetLife"].map(n=>{const r=R.find(x=>x.n==n);return`<div class="mc" style="--c:var(--bad)"><div class="l">${n}</div><div class="v">${mi(r.l)}</div><div class="s">combinado ${pc(r.c)}</div></div>`}).join("");
+ const mid=R.filter(r=>r.f=="mid"),mm=mid[0].l;
+ $("#i4r").innerHTML=mid.map(r=>row(`${r.n} · ${pc(r.c)}`,r.l,mm,nf(r.l),r.n=="SulAmérica"?"var(--teal-dark)":"var(--mid)")).join("");
+}
+
+/* ---------- ROTEAMENTO ---------- */
+function route(){const t=(location.hash||"#visao").slice(1);const ok=[...document.querySelectorAll("section[data-v]")].some(s=>s.dataset.v==t)?t:"visao";
+ document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v==ok));
+ document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.t==ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(ok=="dispersao")disp();hideTip()}
+fill($("#fV"));fill($("#dV"));fillF($("#fF"));fillF($("#dF"));
+["#fV","#fF","#fR"].forEach(s=>$(s).onchange=rank);$("#fQ").oninput=rank;
+$("#fClr").onclick=()=>{["#fV","#fF","#fR","#fQ"].forEach(s=>$(s).value="");rank()};
+["#dV","#dF"].forEach(s=>$(s).onchange=disp);
+visao();rank();leituras();disp();
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
